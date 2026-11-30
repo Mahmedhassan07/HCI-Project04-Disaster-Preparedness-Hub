@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisHub — Disaster Preparedness Information Hub (Simulation)</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Phosphor Icons (Clean, accessible SVG icon library) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip Link for WCAG 2.2 AA Keyboard Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main emergency content</a>
+
+  <!-- Mandatory Simulation Disclaimer Banner (Part C.2 & C.7) -->
+  <div class="simulation-banner" role="region" aria-label="Simulation Notice">
+    <div class="container banner-inner">
+      <span>
+        <i class="ph-bold ph-warning-circle" aria-hidden="true"></i>
+        <strong>SIMULATION PROTOTYPE</strong>
+      </span>
+      <div class="quick-controls">
+        <button id="btn-offline-toggle" class="chip-btn" aria-pressed="false" title="Simulate Slow 3G / Offline Cache">
+          <i class="ph-bold ph-wifi-high" aria-hidden="true"></i> <span id="network-status-text">Online</span>
+        </button>
+        <button id="btn-contrast-toggle" class="chip-btn" aria-pressed="false" title="Toggle High Contrast WCAG AAA">
+          <i class="ph-bold ph-circle-half" aria-hidden="true"></i> High Contrast
+        </button>
+        <button id="btn-textsize-toggle" class="chip-btn" aria-pressed="false" title="Toggle Large Text 125%">
+          <i class="ph-bold ph-text-aa" aria-hidden="true"></i> Large Text
+        </button>
+        <button id="btn-rtl-toggle" class="chip-btn" aria-pressed="false" title="Switch English / Urdu RTL Layout">
+          <i class="ph-bold ph-translate" aria-hidden="true"></i> اردو / RTL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Role Switcher -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <i class="ph-fill ph-shield-warning"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">AegisHub</h1>
+          <p class="brand-subtitle">Disaster Preparedness &amp; Safety Hub</p>
+        </div>
+      </div>
+
+      <div class="role-selector-wrap">
+        <label for="role-select" class="sr-only">Active User Role</label>
+        <div class="select-wrapper">
+          <i class="ph-bold ph-user-circle" aria-hidden="true"></i>
+          <select id="role-select" aria-label="Switch User Role">
+            <option value="resident">Role: Resident (Standard)</option>
+            <option value="coordinator">Role: Emergency Coordinator</option>
+            <option value="accessibility">Role: Accessibility User (Low Vision / Screen Reader)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="main-nav" aria-label="Primary Sections">
+      <div class="container nav-list" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="panel-alerts" id="tab-alerts" class="nav-tab active">
+          <i class="ph-bold ph-broadcast" aria-hidden="true"></i> Alerts &amp; Triage
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="panel-shelters" id="tab-shelters" class="nav-tab">
+          <i class="ph-bold ph-compass" aria-hidden="true"></i> Shelter Radar (CG)
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="panel-checklist" id="tab-checklist" class="nav-tab">
+          <i class="ph-bold ph-check-square-offset" aria-hidden="true"></i> Checklist &amp; Supplies
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="panel-plan" id="tab-plan" class="nav-tab">
+          <i class="ph-bold ph-identification-card" aria-hidden="true"></i> Household &amp; Offline Card
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="panel-diagnostics" id="tab-diagnostics" class="nav-tab">
+          <i class="ph-bold ph-terminal-window" aria-hidden="true"></i> CCP Engine &amp; Tests
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Global Live Region for Screen Readers & Error Recovery Toasts -->
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="container main-workspace">
+
+    <!-- PINNED CRITICAL ACTION HERO (Solves Conflict Hurdle: Zero Alert Fatigue) -->
+    <section id="pinned-critical-banner" class="critical-hero" aria-label="Immediate Required Action">
+      <!-- Populated dynamically by Alert Prioritisation Engine -->
+    </section>
+
+    <!-- =========================================================
+         TAB 1: ALERTS & TRIAGE FEED
+    ========================================================== -->
+    <section id="panel-alerts" role="tabpanel" aria-labelledby="tab-alerts" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>Prioritised Safety Alerts</h2>
+          <p class="muted-text">Verified agency bulletins are strictly separated from unverified community reports.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-w12-stress" class="btn btn-outline" aria-pressed="false">
+            <i class="ph-bold ph-text-align-left" aria-hidden="true"></i> Test Week 12 Bilingual 3x Text
+          </button>
+          <button id="btn-simulate-error" class="btn btn-outline-danger">
+            <i class="ph-bold ph-bug" aria-hidden="true"></i> Simulate Feed Failure
+          </button>
+        </div>
+      </div>
+
+      <!-- Coordinator Only: Publish / Verify Alert Drawer -->
+      <div id="coordinator-panel" class="card coordinator-box hidden" aria-label="Coordinator Alert Dispatch">
+        <div class="card-header-flex">
+          <h3><i class="ph-bold ph-megaphone" aria-hidden="true"></i> Coordinator Dispatch Console</h3>
+          <span class="badge badge-info">Coordinator Privilege Active</span>
+        </div>
+        <form id="form-new-alert" class="grid-form">
+          <div class="form-group">
+            <label for="alert-title">Alert Headline *</label>
+            <input type="text" id="alert-title" required placeholder="e.g., Flash Flood Warning — Sector G-9" />
+          </div>
+          <div class="form-group">
+            <label for="alert-severity">Severity Level *</label>
+            <select id="alert-severity">
+              <option value="CRITICAL">CRITICAL (Immediate Evacuation / Action)</option>
+              <option value="WARNING">WARNING (Prepare to Act)</option>
+              <option value="ADVISORY">ADVISORY (Monitor Conditions)</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="alert-action">Single Required Action (Appears First) *</label>
+            <input type="text" id="alert-action" required placeholder="e.g., Move immediately to higher ground above 2nd floor." />
+          </div>
+          <div class="form-group full-width">
+            <label for="alert-body">Detailed Guidance</label>
+            <textarea id="alert-body" rows="2" placeholder="Additional context, affected roads, and agency instructions..."></textarea>
+          </div>
+          <div class="form-actions full-width">
+            <button type="submit" class="btn btn-primary">
+              <i class="ph-bold ph-paper-plane-tilt" aria-hidden="true"></i> Broadcast Verified Alert
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="filter-bar card">
+        <div class="search-box">
+          <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+          <label for="alert-search" class="sr-only">Search alerts</label>
+          <input type="search" id="alert-search" placeholder="Search sector, hazard type, or action..." />
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter alerts by severity">
+          <button class="pill active" data-filter="ALL">All Verified (<span id="count-all">0</span>)</button>
+          <button class="pill" data-filter="CRITICAL">Critical</button>
+          <button class="pill" data-filter="WARNING">Warning</button>
+          <button class="pill" data-filter="ADVISORY">Advisory</button>
+        </div>
+      </div>
+
+      <!-- Error / Loading State Container -->
+      <div id="alerts-state-box" class="state-box hidden" role="alert"></div>
+
+      <!-- Conflict Hurdle Split View: Verified vs Community Unverified -->
+      <div class="triage-grid">
+        <div class="verified-column">
+          <div class="column-heading">
+            <h3><i class="ph-fill ph-seal-check text-success" aria-hidden="true"></i> Official Verified Bulletins</h3>
+            <span class="badge badge-success">Authenticated Source</span>
+          </div>
+          <div id="verified-alerts-list" class="alerts-stack"></div>
+        </div>
+
+        <aside class="community-column" aria-label="Unverified Community Reports">
+          <div class="column-heading">
+            <h3><i class="ph-bold ph-users-three text-warning" aria-hidden="true"></i> Community Reports</h3>
+            <span class="badge badge-warning">Unverified</span>
+          </div>
+          <p class="small-note">Crowdsourced observations. Not yet confirmed by emergency authorities.</p>
+          
+          <!-- Submit Community Report (Works Offline via Queue) -->
+          <form id="form-community-report" class="mini-form">
+            <label for="comm-text" class="sr-only">Report local hazard</label>
+            <input type="text" id="comm-text" placeholder="Report road block or water level..." required />
+            <button type="submit" class="btn btn-secondary btn-sm">Submit</button>
+          </form>
+
+          <div id="community-reports-list" class="community-stack"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: SHELTER RADAR (MANDATORY COMPUTER GRAPHICS COMPONENT)
+    ========================================================== -->
+    <section id="panel-shelters" role="tabpanel" aria-labelledby="tab-shelters" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Tactical Shelter &amp; Hazard Radar</h2>
+          <p class="muted-text">Algorithmically rendered 2D Canvas map with affine zoom/pan transforms &amp; accessible table alternative.</p>
+        </div>
+        <div class="toolbar-actions">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="filter-step-free" />
+            <span>Step-Free / Wheelchair Accessible Only</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cg-layout">
+        <!-- Interactive HTML5 Canvas Graphics Component -->
+        <div class="card canvas-card">
+          <div class="canvas-toolbar">
+            <span class="mono-label">CANVAS 2D ENGINE • SCALE: <strong id="cg-zoom-label">100%</strong></span>
+            <div class="canvas-btns">
+              <button id="cg-zoom-in" class="btn btn-sm btn-outline" aria-label="Zoom In Radar"><i class="ph-bold ph-plus"></i></button>
+              <button id="cg-zoom-out" class="btn btn-sm btn-outline" aria-label="Zoom Out Radar"><i class="ph-bold ph-minus"></i></button>
+              <button id="cg-reset" class="btn btn-sm btn-outline" aria-label="Reset Radar View"><i class="ph-bold ph-arrows-in"></i> Reset</button>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="shelter-canvas" width="680" height="440" tabindex="0" aria-label="Interactive Shelter Radar Map. Use table below for screen-reader navigation."></canvas>
+          </div>
+          <div class="cg-legend">
+            <span><i class="dot dot-open"></i> Open Shelter</span>
+            <span><i class="dot dot-limited"></i> Near Capacity (&gt;85%)</span>
+            <span><i class="dot dot-full"></i> Full / Closed</span>
+            <span><i class="dot dot-hazard"></i> Active Hazard Zone</span>
+          </div>
+        </div>
+
+        <!-- Selected Shelter Inspector -->
+        <div class="card shelter-inspector" id="shelter-inspector">
+          <h3><i class="ph-bold ph-buildings" aria-hidden="true"></i> Selected Shelter Details</h3>
+          <div id="shelter-detail-content">
+            <p class="muted-text">Select a shelter node on the radar or click a row in the accessible directory table below.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory WCAG Text/Table Alternative for Computer Graphics (Part C.3) -->
+      <div class="card mt-1">
+        <div class="card-header-flex">
+          <h3><i class="ph-bold ph-table" aria-hidden="true"></i> Accessible Shelter Directory (Table Alternative)</h3>
+          <span class="badge badge-info">WCAG 2.2 AA Equivalent</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Shelter Name &amp; Sector</th>
+                <th>Distance</th>
+                <th>Capacity</th>
+                <th>Accessibility</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="shelter-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: PREPAREDNESS CHECKLIST & SUPPLIES (100+ RECORDS)
+    ========================================================== -->
+    <section id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Emergency Preparedness &amp; Supply Inventory</h2>
+          <p class="muted-text">Track household readiness across 72-hour survival categories. Persists automatically offline.</p>
+        </div>
+        <div class="readiness-meter-card">
+          <div class="meter-labels">
+            <span>Readiness Score</span>
+            <strong id="readiness-percent">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="readiness-bar">
+            <div class="progress-fill" id="readiness-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar card">
+        <div class="filter-pills" id="supply-cat-pills">
+          <button class="pill active" data-cat="ALL">All Items</button>
+          <button class="pill" data-cat="Water & Food">Water &amp; Food</button>
+          <button class="pill" data-cat="Medical & First Aid">Medical &amp; First Aid</button>
+          <button class="pill" data-cat="Power & Comms">Power &amp; Comms</button>
+          <button class="pill" data-cat="Documents & Cash">Documents &amp; Cash</button>
+          <button class="pill" data-cat="Accessibility & Mobility">Accessibility &amp; Mobility</button>
+        </div>
+        <button id="btn-reset-checklist" class="btn btn-sm btn-outline">Reset Progress</button>
+      </div>
+
+      <div id="checklist-grid" class="checklist-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: HOUSEHOLD PLAN & OFFLINE EMERGENCY CARD
+    ========================================================== -->
+    <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Household Emergency Plan &amp; Offline Wallet Card</h2>
+          <p class="muted-text">Saved locally in browser storage. Accessible with zero internet connection.</p>
+        </div>
+        <button onclick="window.print()" class="btn btn-primary">
+          <i class="ph-bold ph-printer" aria-hidden="true"></i> Print / Save Offline Card
+        </button>
+      </div>
+
+      <div class="plan-grid">
+        <form id="form-household-plan" class="card">
+          <h3>Edit Household Details</h3>
+          <div class="form-group">
+            <label for="hh-name">Household / Primary Contact Name</label>
+            <input type="text" id="hh-name" value="Ahmed Hassan" required />
+          </div>
+          <div class="form-group">
+            <label for="hh-meeting">Primary Rally / Meeting Point</label>
+            <input type="text" id="hh-meeting" value="Sector F-10 Markaz Community Ground (North Gate)" required />
+          </div>
+          <div class="form-group">
+            <label for="hh-ice">Out-of-Area Emergency Contact (ICE)</label>
+            <input type="text" id="hh-ice" value="Tariq Mahmood — +92-300-5550192" required />
+          </div>
+          <div class="form-group">
+            <label for="hh-medical">Critical Medical / Accessibility Notes</label>
+            <textarea id="hh-medical" rows="3">No known drug allergies. Keep spare eyeglasses and power bank in go-bag.</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="ph-bold ph-floppy-disk" aria-hidden="true"></i> Save to Offline Storage
+          </button>
+        </form>
+
+        <!-- Printable High-Contrast Offline Emergency Card -->
+        <div class="card emergency-wallet-card" id="printable-card">
+          <div class="wallet-header">
+            <i class="ph-fill ph-first-aid-kit" aria-hidden="true"></i>
+            <div>
+              <span class="wallet-tag">OFFLINE EMERGENCY ID CARD</span>
+              <h3 id="card-display-name">Ahmed Hassan</h3>
+            </div>
+          </div>
+          <dl class="wallet-details">
+            <dt>Primary Meeting Point</dt>
+            <dd id="card-display-meeting">Sector F-10 Markaz Community Ground (North Gate)</dd>
+            <dt>Emergency Contact (ICE)</dt>
+            <dd id="card-display-ice">Tariq Mahmood — +92-300-5550192</dd>
+            <dt>Medical &amp; Access Needs</dt>
+            <dd id="card-display-medical">No known drug allergies. Keep spare eyeglasses and power bank in go-bag.</dd>
+            <dt>Assigned Primary Shelter</dt>
+            <dd id="card-display-shelter">SH-01: Islamabad Sports Complex Shelter (Step-Free)</dd>
+          </dl>
+          <div class="wallet-footer">
+            <span>Cached Offline: <strong id="card-timestamp">Ready</strong></span>
+            <span>Simulated Drill ID: #64009</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: CCP ENGINE DIAGNOSTICS, DATA & AUTOMATED TESTS
+    ========================================================== -->
+    <section id="panel-diagnostics" role="tabpanel" aria-labelledby="tab-diagnostics" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Engineering Core, Data &amp; Automated Test Suite</h2>
+          <p class="muted-text">Verification console for Part C.2 (100+ synthetic records), Part C.4 (10+ automated tests), and Constraint Cards.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-run-tests" class="btn btn-primary">
+            <i class="ph-bold ph-play" aria-hidden="true"></i> Run All 12 Unit Tests
+          </button>
+          <button id="btn-test-malformed" class="btn btn-outline">
+            <i class="ph-bold ph-file-warning" aria-hidden="true"></i> Test Malformed Import (E2)
+          </button>
+          <button id="btn-factory-reset" class="btn btn-outline-danger">
+            <i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i> Regenerate 110 Records
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Stats -->
+      <div class="kpi-row">
+        <div class="card kpi-card">
+          <span class="kpi-label">Total Persisted Records</span>
+          <strong class="kpi-value" id="stat-total-records">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">De-duplicated Alerts</span>
+          <strong class="kpi-value" id="stat-dedup-count">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Offline Sync Queue</span>
+          <strong class="kpi-value" id="stat-queue-count">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Automated Tests Passed</span>
+          <strong class="kpi-value text-success" id="stat-tests-passed">Pending</strong>
+        </div>
+      </div>
+
+      <!-- Automated Test Results Output -->
+      <div class="card mt-1">
+        <h3>Automated Engine Test Results (Part C.4)</h3>
+        <div id="test-results-list" class="test-list">
+          <p class="muted-text">Click "Run All 12 Unit Tests" to execute automated assertions on the Alert Prioritisation Engine, De-duplicator, Expiry Filter, Offline Queue, and Sanitizer.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
