@@ -362,3 +362,5 @@ class DisasterEngine {
 // v1.5: Added expiry timestamp pruning prior to severity weight sort
 
 // v2.2: Hardened XSS tag escaping and malformed JSON batch isolation
+
+// v1.4: Normalized lowercase title+sector signature for set de-duplication
