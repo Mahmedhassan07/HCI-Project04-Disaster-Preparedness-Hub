@@ -765,3 +765,5 @@ document.addEventListener('DOMContentLoaded', initApp);
 // v2.0: Persisted outbound offlineQueue inside localStorage across reloads
 
 // v1.6: Pinned #1 CRITICAL required action hero above primary navigation
+
+// v1.7: Separated verified agency alerts from unverified community reports
