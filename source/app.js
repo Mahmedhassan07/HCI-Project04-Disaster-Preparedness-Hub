@@ -763,3 +763,5 @@ document.addEventListener('DOMContentLoaded', initApp);
 // v1.8: Added inverse-scale labels and wheelchair glyphs to 2D Canvas radar
 
 // v2.0: Persisted outbound offlineQueue inside localStorage across reloads
+
+// v1.6: Pinned #1 CRITICAL required action hero above primary navigation
