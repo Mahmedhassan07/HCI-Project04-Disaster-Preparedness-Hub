@@ -357,3 +357,4 @@ class DisasterEngine {
     return tests;
   }
 }
+// v1.4: Normalized lowercase title+sector signature for set de-duplication
