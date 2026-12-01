@@ -756,3 +756,4 @@ function bindEvents() {
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
+// v1.6: Pinned #1 CRITICAL required action hero above primary navigation
