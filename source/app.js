@@ -759,3 +759,5 @@ document.addEventListener('DOMContentLoaded', initApp);
 // v1.6: Pinned #1 CRITICAL required action hero above primary navigation
 
 // v1.7: Separated verified agency alerts from unverified community reports
+
+// v1.8: Added inverse-scale labels and wheelchair glyphs to 2D Canvas radar
