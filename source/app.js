@@ -771,3 +771,5 @@ document.addEventListener('DOMContentLoaded', initApp);
 // v1.8: Added inverse-scale labels and wheelchair glyphs to 2D Canvas radar
 
 // v2.0: Persisted outbound offlineQueue inside localStorage across reloads
+
+// v2.4: Extended coordinator broadcast undo toast duration to 5000ms
