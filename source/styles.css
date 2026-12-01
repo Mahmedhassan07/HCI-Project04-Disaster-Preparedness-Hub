@@ -893,3 +893,5 @@ body {
 /* v1.3: Darkened muted slate text to #475569 for 7.1:1 contrast ratio */
 
 /* v2.1: Relaxed Urdu Nastaliq line-height for Week 12 3x bilingual alerts */
+
+/* v2.6: Added prefers-reduced-motion media query guard for WCAG 2.2 AA */
